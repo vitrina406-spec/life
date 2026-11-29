@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ============================================================
+   LIFE · Design Tokens
+   Primitive → semantic. Компоненты используют только семантические токены.
+   ============================================================ */
+:root {
+  /* --- primitives (палитра из арт-дирекшна) --- */
+  --obsidian: #10120d; --deep-olive: #1c2413; --forest-olive: #303c20; --moss: #66754a;
+  --acid-lime: #ddf77a; --warm-ivory: #f3f2e8; --porcelain: #faf9f5; --ice-grey: #e6ebed;
+  --graphite: #212121; --champagne: #c6aa72; --stone: #92968a;
+
+  /* --- typography --- */
+  --font-ui: "Manrope Variable", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Oswald Variable", "Arial Narrow", Impact, sans-serif;
+  --fs-micro: 0.6875rem;                         /* 11 — функциональные подписи */
+  --fs-small: 0.8125rem;                         /* 13 */
+  --fs-body: 0.9375rem;                          /* 15 */
+  --fs-lead: 1.125rem;                           /* 18 */
+  --fs-title: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --fs-headline: clamp(2.5rem, 1.6rem + 4.4vw, 5rem);
+  --fs-hero: clamp(3.25rem, 1.2rem + 8vw, 8.75rem);     /* до 140 px на desktop */
+  --fs-figure: clamp(2.75rem, 2rem + 3.6vw, 5.5rem);    /* крупные финансовые показатели */
+
+  /* --- radius (разные по роли, а не одно значение на всё) --- */
+  --r-xs: 10px; --r-sm: 14px; --r-md: 20px; --r-lg: 28px; --r-xl: 40px; --r-pill: 999px;
+  --r-organic: 46% 54% 42% 58% / 52% 44% 56% 48%;       /* центральная кнопка, декоративные пятна */
+
+  /* --- motion --- */
+  --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-fast: 140ms; --dur-base: 260ms; --dur-slow: 520ms;
+
+  /* --- z-index --- */
+  --z-base: 0; --z-raised: 10; --z-nav: 40; --z-sheet: 50; --z-toast: 60;
+
+  --safe-top: 0px; --safe-bottom: 0px;
+}
+
+/* Тёмная тема — по умолчанию */
+:root, :root[data-scheme="dark"] {
+  --bg: var(--obsidian);
+  --surface: var(--deep-olive);            /* карточки */
+  --surface-2: #26301a;                    /* вложенные поверхности, поля */
+  --inverse: var(--forest-olive);          /* hero и акцентные плиты */
+  --on-inverse: var(--warm-ivory);
+  --ink: var(--warm-ivory);
+  --muted: var(--stone);
+  --line: rgb(243 242 232 / .09);
+  --accent: var(--acid-lime);              /* главное действие */
+  --on-accent: var(--obsidian);
+  --highlight: var(--acid-lime); --on-highlight: var(--obsidian);
+  --decor: var(--champagne);
+  --danger: #ff8a7a; --warn: #e3c16f;
+  --scrim: rgb(8 10 6 / .62);
+  --shadow-soft: 0 1px 0 rgb(243 242 232 / .04) inset, 0 18px 40px -22px rgb(0 0 0 / .7);
+  --shadow-lift: 0 24px 60px -24px rgb(0 0 0 / .8);
+  --income: #c9e86a;
+  --c1: #7fa03f; --c2: #5b93d6;            /* графики: доходы / расходы (проверено validate_palette) */
+  --glow: radial-gradient(60% 50% at 80% 0%, rgb(221 247 122 / .10), transparent 70%);
+  color-scheme: dark;
+}
+/* Светлая тема */
+:root[data-scheme="light"] {
+  --bg: var(--warm-ivory);
+  --surface: var(--porcelain);
+  --surface-2: #e9e8da;
+  --inverse: var(--deep-olive);
+  --on-inverse: var(--warm-ivory);
+  --ink: var(--graphite);
+  --muted: #5d6253;
+  --line: rgb(33 33 33 / .09);
+  --accent: var(--deep-olive);
+  --on-accent: var(--warm-ivory);
+  --highlight: var(--acid-lime); --on-highlight: var(--obsidian);
+  --decor: #9c8247;
+  --danger: #b4382a; --warn: #8a6a14;
+  --scrim: rgb(16 18 13 / .42);
+  --shadow-soft: 0 1px 0 rgb(255 255 255 / .8) inset, 0 16px 36px -24px rgb(28 36 19 / .35);
+  --shadow-lift: 0 24px 56px -28px rgb(28 36 19 / .5);
+  --income: #3f5a12;
+  --c1: #4e6b1f; --c2: #2f6bb5;
+  --glow: radial-gradient(60% 50% at 80% 0%, rgb(221 247 122 / .35), transparent 70%);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-card: var(--surface); --color-card2: var(--surface-2);
+  --color-inverse: var(--inverse); --color-oninverse: var(--on-inverse);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line);
+  --color-accent: var(--accent); --color-onaccent: var(--on-accent);
+  --color-income: var(--income); --color-hl: var(--highlight); --color-onhl: var(--on-highlight); --color-decor: var(--decor);
+  --color-danger: var(--danger); --color-warn: var(--warn);
+  --font-sans: var(--font-ui); --font-display: var(--font-display);
+  --radius-xs: var(--r-xs); --radius-sm: var(--r-sm); --radius-md: var(--r-md); --radius-lg: var(--r-lg); --radius-xl: var(--r-xl);
+  --shadow-soft: var(--shadow-soft); --shadow-lift: var(--shadow-lift);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: var(--fs-body); line-height: 1.45; -webkit-font-smoothing: antialiased; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  input, textarea, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
+  :root[data-scheme="light"] :focus-visible { outline-color: var(--deep-olive); }
+}
+
+/* Типографические роли */
+.display { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: -.005em; line-height: .92; }
+.display-hero { font-size: var(--fs-hero); }
+.display-headline { font-size: var(--fs-headline); }
+.display-title { font-size: var(--fs-title); line-height: 1; }
+.figure { font-family: var(--font-ui); font-weight: 200; font-size: var(--fs-figure); letter-spacing: -.045em; line-height: .95; font-variant-numeric: tabular-nums lining-nums; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.caption { font-size: var(--fs-micro); font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+.safe-top { padding-top: var(--safe-top); }
+.safe-bottom { padding-bottom: calc(var(--safe-bottom) + env(safe-area-inset-bottom)); }
+.no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
+.bg-glow { background-image: var(--glow); }
+.organic { border-radius: var(--r-organic); }
+
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.skeleton { background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite linear; border-radius: var(--r-md); }
+@keyframes drift { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); } 50% { transform: translate3d(0,-6px,0) rotate(1.2deg); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.float { animation: drift 9s var(--ease-in-out) infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .float { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* Тёмная «сцена» внутри любой темы (онбординг, лендинг): переопределяет семантические токены. */
+.on-dark {
+  --ink: var(--warm-ivory); --muted: #a7ab9e; --surface: var(--deep-olive); --surface-2: #26301a; --line: rgb(243 242 232 / .12);
+  --accent: var(--acid-lime); --on-accent: var(--obsidian); --inverse: var(--forest-olive); --on-inverse: var(--warm-ivory);
+  --decor: var(--champagne); --danger: #ff8a7a; --shadow-soft: 0 1px 0 rgb(243 242 232 / .04) inset, 0 18px 40px -22px rgb(0 0 0 / .7);
+  color: var(--ink); color-scheme: dark;
+}
