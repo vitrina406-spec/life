@@ -1,0 +1,24 @@
+# Образ для api и bot (аргумент APP). Сборка из корня репозитория:
+#   docker build -f infrastructure/Dockerfile.node --build-arg APP=api -t life-api .
+FROM node:22-slim AS build
+ARG APP=api
+ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH
+RUN corepack enable
+WORKDIR /app
+COPY pnpm-workspace.yaml package.json pnpm-lock.yaml tsconfig.base.json ./
+COPY shared ./shared
+COPY site ./site
+COPY bot ./bot
+COPY server ./server
+RUN pnpm install --frozen-lockfile
+RUN pnpm --filter @life/types --filter @life/i18n --filter @life/database build \
+ && pnpm --filter "@life/${APP}" build
+
+FROM node:22-slim
+ARG APP=api
+ENV NODE_ENV=production APP=${APP}
+WORKDIR /app
+COPY --from=build /app /app
+USER node
+EXPOSE 3001
+CMD ["sh", "-c", "if [ \"$APP\" = api ]; then node server/dist/main.js; else node bot/dist/index.js; fi"]
