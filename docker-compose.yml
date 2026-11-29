@@ -1,0 +1,49 @@
+# Локальный запуск всего стека: docker compose --env-file .env up --build
+# Публичное развёртывание и домен настраиваются отдельно.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-life}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}
+      POSTGRES_DB: ${POSTGRES_DB:-life}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-life} -d ${POSTGRES_DB:-life}"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 10 }
+
+  api:
+    build: { context: ., dockerfile: infrastructure/Dockerfile.node, args: { APP: api } }
+    depends_on: { postgres: { condition: service_healthy } }
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-life}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-life}
+      BOT_TOKEN: ${BOT_TOKEN:?задайте BOT_TOKEN в .env}
+      JWT_SECRET: ${JWT_SECRET:?задайте JWT_SECRET в .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      RUN_MIGRATIONS: "true"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      retries: 6
+
+  web:
+    build: { context: ., dockerfile: infrastructure/Dockerfile.web }
+    depends_on: [api]
+    ports: ["8080:80"]
+
+  bot:
+    profiles: ["bot"]   # docker compose --profile bot up
+    build: { context: ., dockerfile: infrastructure/Dockerfile.node, args: { APP: bot } }
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:?}
+      WEBAPP_URL: ${WEBAPP_URL:?}
+
+volumes:
+  pgdata:

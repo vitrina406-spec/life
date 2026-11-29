@@ -1,0 +1,9 @@
+packages:
+  - "site"
+  - "bot"
+  - "server"
+  - "shared/*"
+onlyBuiltDependencies:
+  - esbuild
+  - "@swc/core"
+  - "@nestjs/core"
