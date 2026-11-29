@@ -1,0 +1,26 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: life, POSTGRES_PASSWORD: life, POSTGRES_DB: life }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U life" --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://life:life@localhost:5432/life_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm audit --prod --audit-level=high
