@@ -1,0 +1,23 @@
+import type { Dict } from './index';
+export const uk: Dict = {
+  app: { name: 'LIFE', tagline: 'Твоє життя в одному місці.' },
+  hero: { line1: 'Твій день.', line2: 'Твої правила.' },
+  nav: { finance: 'Фінанси', home: 'Головна', plan: 'Планування', analytics: 'Аналітика', profile: 'Профіль', add: 'Додати' },
+  common: { copy: 'Копіювати', copied: 'Скопійовано', save: 'Зберегти', cancel: 'Скасувати', delete: 'Видалити', edit: 'Змінити', next: 'Далі', back: 'Назад', skip: 'Пропустити', done: 'Готово', retry: 'Повторити', loading: 'Завантаження…', search: 'Пошук', all: 'Усі', today: 'Сьогодні', none: 'Немає', confirmDelete: 'Видалити без можливості відновлення?', error: 'Щось пішло не так', offline: 'Немає зв’язку із сервером', saved: 'Збережено', deleted: 'Видалено' },
+  greeting: { morning: 'Доброго ранку', day: 'Добрий день', evening: 'Добрий вечір', night: 'Доброї ночі' },
+  onboarding: {
+    welcomeTitle: 'Ласкаво просимо до LIFE', welcomeText: 'Завдання, гроші та нотатки в одному місці. Налаштуємо все за хвилину.',
+    languageTitle: 'Мова', currencyTitle: 'Основна валюта', timezoneTitle: 'Часовий пояс', timezoneDetected: 'Визначено автоматично',
+    goalsTitle: 'Для чого вам LIFE?', modulesTitle: 'Що увімкнути?', modulesHint: 'Це можна змінити пізніше в профілі.',
+    notificationsTitle: 'Сповіщення', dailySummary: 'Щоденний підсумок', reminders: 'Нагадування про завдання', start: 'Почати',
+    goals: { productivity: 'Продуктивність', finance: 'Особисті фінанси', habits: 'Звички', ideas: 'Ідеї та нотатки', family: 'Сім’я', business: 'Бізнес' },
+  },
+  modules: { tasks: 'Завдання', finance: 'Фінанси', notes: 'Нотатки', goals: 'Цілі', habits: 'Звички', calendar: 'Календар' },
+  home: { overview: 'Огляд дня', tasksToday: 'Завдання на сьогодні', balance: 'Баланс', monthExpenses: 'Витрати за місяць', monthIncome: 'Доходи за місяць', recentNotes: 'Останні нотатки', openTasks: 'Відкритих завдань', overdue: 'Прострочено', doneToday: 'Виконано сьогодні', emptyTasks: 'На сьогодні завдань немає', emptyTasksHint: 'Додайте завдання кнопкою «+»', emptyNotes: 'Нотаток поки немає', noAccounts: 'Додайте рахунок, щоб бачити баланс', addAccount: 'Додати рахунок' },
+  tasks: { noDue: 'Без терміну', week: 'Тиждень', of: 'з', title: 'Завдання', add: 'Нове завдання', titleField: 'Що потрібно зробити?', priority: 'Пріоритет', due: 'Термін', notes: 'Нотатки', filters: { open: 'Відкриті', today: 'Сьогодні', done: 'Виконані', all: 'Усі' }, priorities: ['Без пріоритету', 'Низький', 'Середній', 'Високий'], empty: 'Тут поки порожньо', emptyHint: 'Створіть перше завдання', overdue: 'Прострочено' },
+  notes: { title: 'Нотатки', add: 'Нова нотатка', titleField: 'Заголовок', bodyField: 'Текст нотатки', empty: 'Нотаток поки немає', favorite: 'Обране' },
+  finance: { accounts: 'Рахунки', history: 'Історія', noTransactions: 'Операцій ще немає', noTransactionsHint: 'Додайте перший дохід або витрату кнопкою «+»', allCategories: 'Усі категорії', thisMonth: 'За місяць', totalBalance: 'Загальний баланс', allAccounts: 'Усі рахунки', transaction: 'Операція', deleteHint: 'Щоб змінити, видаліть і додайте знову', title: 'Фінанси', addExpense: 'Витрата', addIncome: 'Дохід', amount: 'Сума', account: 'Рахунок', category: 'Категорія', merchant: 'Де / від кого', note: 'Коментар', date: 'Дата', newAccount: 'Новий рахунок', accountName: 'Назва рахунку', accountType: 'Тип', openingBalance: 'Початковий баланс', accountTypes: { cash: 'Готівка', card: 'Картка', bank: 'Банківський рахунок', savings: 'Заощадження', other: 'Інше' }, noCategory: 'Без категорії', income: 'Дохід', expense: 'Витрата', needAccount: 'Спочатку додайте рахунок' },
+  analytics: { title: 'Аналітика', period: { week: 'Тиждень', month: 'Місяць', year: 'Рік' }, spendingByCategory: 'Витрати за категоріями', incomeVsExpense: 'Доходи та витрати за днями', tasksDone: 'Виконано завдань', noData: 'За цей період даних поки немає', income: 'Доходи', expense: 'Витрати' },
+  profile: { title: 'Профіль', settings: 'Налаштування', language: 'Мова', currency: 'Валюта', timezone: 'Часовий пояс', theme: 'Тема', themes: { auto: 'Авто', light: 'Світла', dark: 'Темна' }, widgets: 'Віджети головної', data: 'Ваші дані', exportData: 'Завантажити мої дані', deleteAccount: 'Видалити акаунт і дані', deleteConfirm: 'Усі ваші дані буде видалено безповоротно. Продовжити?', exportHint: 'Файл JSON з усіма вашими даними', privacy: 'Дані зберігаються на сервері LIFE. AI-функції ще не підключені, дані не передаються стороннім провайдерам.' },
+  errors: { unauthorized: 'Відкрийте застосунок із Telegram', network: 'Немає зв’язку із сервером', generic: 'Щось пішло не так. Спробуйте ще раз.', invalid_amount: 'Невірна сума', too_many_decimals: 'Забагато знаків після коми' },
+};
