@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Строка (а не объект) отключает поиск tsconfig у esbuild: сборка не зависит от корневого tsconfig.base.json
+  esbuild: { tsconfigRaw: '{"compilerOptions":{"jsx":"react-jsx","target":"es2022","useDefineForClassFields":true}}' },
   resolve: {
     alias: {
       '@life/types': path.resolve(__dirname, '../shared/types/src/index.ts'),
