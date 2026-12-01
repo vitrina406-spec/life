@@ -1,0 +1,16 @@
+{
+  "name": "@life/database",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx src/migrate.ts",
+    "test": "echo \"database: тесты выполняются в @life/api (интеграционные)\""
+  },
+  "dependencies": { "drizzle-orm": "0.45.4", "pg": "^8.13.0" },
+  "devDependencies": { "@types/pg": "^8.11.0", "drizzle-kit": "0.31.11", "tsx": "^4.19.0" }
+}
