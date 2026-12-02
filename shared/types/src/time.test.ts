@@ -39,3 +39,19 @@ describe('normalizeTimezone', () => {
     expect(normalizeTimezone('Europe/Berlin')).toBe('Europe/Berlin');
   });
 });
+
+import { zonedLocalToUtc } from './time';
+describe('zonedLocalToUtc', () => {
+  const iso = (s: string, tz: string) => zonedLocalToUtc(s, tz)?.toISOString() ?? null;
+  it('переводит локальное время в UTC с учётом зимнего и летнего времени', () => {
+    expect(iso('2026-12-02T15:00', 'Europe/Berlin')).toBe('2026-12-02T14:00:00.000Z');
+    expect(iso('2026-07-02T15:00', 'Europe/Berlin')).toBe('2026-07-02T13:00:00.000Z');
+    expect(iso('2026-12-02T15:00', 'Europe/Kyiv')).toBe('2026-12-02T13:00:00.000Z');
+    expect(iso('2026-12-02T15:00', 'America/New_York')).toBe('2026-12-02T20:00:00.000Z');
+  });
+  it('отклоняет неверные строки и несуществующие даты', () => {
+    expect(iso('2026-02-31T10:00', 'UTC')).toBeNull();
+    expect(iso('tomorrow', 'UTC')).toBeNull();
+    expect(iso('2026-12-02T25:00', 'UTC')).toBeNull();
+  });
+});

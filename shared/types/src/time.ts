@@ -69,3 +69,20 @@ export function monthBounds(now: Date, tz: string): { start: Date; end: Date; ke
   const next = `${ny}-${String(nm).padStart(2, '0')}-01`;
   return { key: first.slice(0, 7), start: zonedMidnightUtc(first, tz), end: zonedMidnightUtc(next, tz) };
 }
+
+/**
+ * Локальное время в поясе пользователя ("2026-12-02T15:00") -> момент в UTC.
+ * Возвращает null, если строка не соответствует формату или такой даты не существует.
+ */
+export function zonedLocalToUtc(local: string, tz: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::\d{2})?$/.exec(local.trim());
+  if (!m) return null;
+  const [y, mo, d, h, mi] = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4]), Number(m[5])];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59) return null;
+  const naive = Date.UTC(y, mo - 1, d, h, mi, 0);
+  const check = new Date(naive);
+  if (check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d) return null; // например 31 февраля
+  let guess = naive - tzOffsetMs(new Date(naive), tz);
+  guess = naive - tzOffsetMs(new Date(guess), tz); // уточнение на границе летнего/зимнего времени
+  return new Date(guess);
+}
