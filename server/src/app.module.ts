@@ -10,6 +10,7 @@ import { NotesModule } from './notes/notes.module';
 import { FinanceModule } from './finance/finance.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { HealthModule } from './health/health.module';
+import { AiModule } from './ai/ai.module';
 
 @Module({})
 export class AppModule {
@@ -19,7 +20,7 @@ export class AppModule {
       global: true,
       imports: [
         ThrottlerModule.forRoot([{ ttl: 60_000, limit: cfg.RATE_LIMIT_PER_MINUTE }]),
-        DbModule, AuthModule, MeModule, TasksModule, NotesModule, FinanceModule, DashboardModule, HealthModule,
+        DbModule, AuthModule, MeModule, TasksModule, NotesModule, FinanceModule, DashboardModule, HealthModule, AiModule,
       ],
       providers: [{ provide: CONFIG, useValue: cfg }, { provide: APP_GUARD, useClass: ThrottlerGuard }],
       exports: [CONFIG],

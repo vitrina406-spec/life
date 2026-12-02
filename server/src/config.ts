@@ -16,6 +16,14 @@ export const envSchema = z.object({
   SWAGGER_ENABLED: bool.default(false),
   RATE_LIMIT_PER_MINUTE: z.coerce.number().int().default(180),
   RUN_MIGRATIONS: bool.default(false),
+  /** Общий секрет между ботом и API. Пока не задан, голосовой ввод через бота выключен. */
+  BOT_API_SECRET: z.string().min(24, 'BOT_API_SECRET должен быть не короче 24 символов').optional(),
+  /** Ключ OpenAI для распознавания речи и определения раздела. Хранится только на сервере. */
+  OPENAI_API_KEY: z.string().min(10).optional(),
+  OPENAI_CHAT_MODEL: z.string().default('gpt-4o-mini'),
+  OPENAI_TRANSCRIBE_MODEL: z.string().default('gpt-4o-mini-transcribe'),
+  /** Защита от неожиданных расходов: сколько голосовых/текстовых запросов в сутки на одного пользователя. */
+  AI_DAILY_LIMIT: z.coerce.number().int().min(1).default(100),
 });
 export type AppConfig = z.infer<typeof envSchema>;
 

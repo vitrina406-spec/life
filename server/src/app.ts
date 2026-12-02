@@ -8,6 +8,8 @@ import type { AppConfig } from './config';
 
 export async function createApp(cfg: AppConfig): Promise<INestApplication> {
   const app = await NestFactory.create(AppModule.forRoot(cfg), { logger: cfg.NODE_ENV === 'test' ? false : ['error', 'warn', 'log'] });
+  // голосовые приходят от бота в base64 (до ~2 МБ аудио)
+  (app as unknown as { useBodyParser(type: string, opts: { limit: string }): void }).useBodyParser('json', { limit: '4mb' });
   app.use(helmet());
   app.setGlobalPrefix('api');
   const origins = cfg.CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean);
