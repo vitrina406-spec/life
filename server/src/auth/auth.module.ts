@@ -28,8 +28,15 @@ export class AuthService {
   }
 
   async issue(tg: TelegramUser) {
+    const result = await this.ensureUser(tg);
+    const token = await signSession({ uid: result.id, tg: result.telegramId }, this.cfg.JWT_SECRET, this.cfg.SESSION_TTL_SECONDS);
+    return { token, expiresInSeconds: this.cfg.SESSION_TTL_SECONDS };
+  }
+
+  /** Находит или создаёт пользователя (с настройками и категориями по умолчанию). Используется входом и ботом. */
+  async ensureUser(tg: TelegramUser) {
     const lang = detectLang(tg.language_code);
-    const result = await this.db.transaction(async (tx) => {
+    return this.db.transaction(async (tx) => {
       const [existing] = await tx.select().from(users).where(eq(users.telegramId, tg.id)).limit(1);
       if (existing && existing.deletedAt) {
         // аккаунт был удалён: заводим чистый, данные не восстанавливаются
@@ -50,8 +57,6 @@ export class AuthService {
       }
       return user;
     });
-    const token = await signSession({ uid: result.id, tg: result.telegramId }, this.cfg.JWT_SECRET, this.cfg.SESSION_TTL_SECONDS);
-    return { token, expiresInSeconds: this.cfg.SESSION_TTL_SECONDS };
   }
 }
 
