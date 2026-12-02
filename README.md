@@ -29,6 +29,14 @@ Vercel подходит только для `site` (статика). `server` (A
 4. API-хосту задать переменные из `.env.example` (`BOT_TOKEN`, `JWT_SECRET`, `DATABASE_URL`, `WEBAPP_URL` = адрес Vercel) и один раз выполнить `pnpm db:migrate`.
 5. В BotFather указать адрес Vercel как Mini App.
 
+## Голосовой и текстовый ввод через бота
+Отправьте боту голосовое или текст (на любом языке): ИИ определяет, что это (задача, заметка, расход, доход), бот показывает предложение и записывает после подтверждения кнопкой.
+Работает, только если заданы переменные:
+- сервис **api**: `BOT_API_SECRET`, `OPENAI_API_KEY` (необязательно: `OPENAI_CHAT_MODEL`, `OPENAI_TRANSCRIBE_MODEL`, `AI_DAILY_LIMIT`);
+- сервис **bot**: `BOT_API_SECRET` (то же значение), `API_URL` (адрес api), плюс прежние `BOT_TOKEN` и `WEBAPP_URL`.
+
+Ключ OpenAI хранится только в api. Бот ключей не знает. Предложения, ожидающие подтверждения, живут в памяти api 15 минут.
+
 ## Docker
 `docker compose up --build` (змінні — з `.env`).
 
