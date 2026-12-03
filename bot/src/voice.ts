@@ -80,10 +80,10 @@ export function savedMessage(c: ConfirmResult): string {
 }
 
 /** Callback-данные кнопок: "ok:<id>", "no:<id>", "k:<t|n|e|i>:<id>". Возвращает null для чужих/битых данных. */
-export type CallbackAction = { type: 'ok' | 'no'; id: string } | { type: 'retype'; id: string; kind: Kind };
+export type CallbackAction = { type: 'ok'; id: string } | { type: 'no'; id: string } | { type: 'retype'; id: string; kind: Kind };
 export function parseCallback(data: string): CallbackAction | null {
   let m = /^(ok|no):([a-f0-9]{12})$/.exec(data);
-  if (m) return { type: m[1] as 'ok' | 'no', id: m[2]! };
+  if (m) return m[1] === 'ok' ? { type: 'ok', id: m[2]! } : { type: 'no', id: m[2]! };
   m = /^k:([tnei]):([a-f0-9]{12})$/.exec(data);
   if (m) return { type: 'retype', id: m[2]!, kind: FROM_SHORT[m[1]!]! };
   return null;

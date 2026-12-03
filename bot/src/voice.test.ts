@@ -14,9 +14,9 @@ describe('сообщения бота', () => {
   });
   it('показывает срок в поясе пользователя', () => { expect(proposalMessage(task, false)).toContain('15:00'); });
   it('кнопки: записать, отмена и смена типа на остальные три', () => {
-    const rows = (proposalKeyboard(task) as unknown as { rows: { d: string }[][] }).rows;
-    expect(rows[0]!.map((b) => b.d)).toEqual(['ok:abcdef012345', 'no:abcdef012345']);
-    expect(rows[1]!.map((b) => b.d)).toEqual(['k:n:abcdef012345', 'k:e:abcdef012345', 'k:i:abcdef012345']);
+    const rows = proposalKeyboard(task).inline_keyboard as unknown as { callback_data: string }[][];
+    expect(rows[0]!.map((b) => b.callback_data)).toEqual(['ok:abcdef012345', 'no:abcdef012345']);
+    expect(rows[1]!.map((b) => b.callback_data)).toEqual(['k:n:abcdef012345', 'k:e:abcdef012345', 'k:i:abcdef012345']);
   });
   it('разбирает только свои callback-данные', () => {
     expect(parseCallback('ok:abcdef012345')).toEqual({ type: 'ok', id: 'abcdef012345' });
